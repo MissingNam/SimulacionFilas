@@ -10,7 +10,7 @@ public class ControllerSim {
 
     public void launchSimUnic()
     {
-        FilaUStarter fl =  new FilaUStarter();
+        FilaUStarter fl =  new FilaUStarter(60000,1000);
         try
         {
             fl.start(new Stage());

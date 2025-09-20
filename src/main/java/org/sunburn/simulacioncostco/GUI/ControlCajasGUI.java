@@ -16,16 +16,12 @@ public class ControlCajasGUI {
     int x;
     int y;
 
-    public ControlCajasGUI(ConjuntoCajas controlCajas, int x, int y) {
+    public ControlCajasGUI(ConjuntoCajas controlCajas, int x, int y, AnchorPane root) {
         conjunto = controlCajas;
         this.x = x;
         this.y = y;
 
-    }
-
-    public void drawCajas(AnchorPane root)
-    {
-        for(int i = 0; i<conjunto.getCajas().size();i++)
+        for(int i = 0; i<12;i++)
         {
             Caja c = conjunto.getCajas().get(i);
 
@@ -33,32 +29,49 @@ public class ControlCajasGUI {
 
             root.getChildren().add(cajas.get(i).getCajaImage());
 
-            for(int j = 0; j<c.getSize(); j++) {
+            for(int j = 0; j<4; j++) {
                 ImageView e = new ImageView(new Image(getClass().getResource("/Entidad.png").toExternalForm()));
                 e.setX(x+(i*120));
                 e.setY(y+(j*32)+240);
                 e.setScaleX(0.1);
                 e.setScaleY(0.1);
+                e.setVisible(false);
 
                 entidades.add(e);
 
                 root.getChildren().add(e);
             }
         }
+
     }
 
-    public void removeCajas(AnchorPane root)
+    public void drawCajas()
     {
-        if(cajas.size()>0) {
-            for (CajaGUI c : cajas) {
-                root.getChildren().remove(c.getCajaImage());
+        for (int j = 0; j < cajas.size(); j++) {
+            CajaGUI c = cajas.get(j);
+            c.getCajaImage();
+
+            int baseIndex = j * 4;              // Índice base para las entidades de esta caja
+            int cantidad = c.caja.getSize();    // Cantidad de entidades activas en esta caja
+
+            for (int i = 0; i < 4; i++) {
+                int index = baseIndex + i;
+
+                if (i < cantidad) {
+                    entidades.get(index).setVisible(true);   // Mostrar entidad activa
+                } else {
+                    entidades.get(index).setVisible(false);  // Ocultar si no hay entidad
+                }
             }
         }
 
-        if(entidades.size()>0) {
-            for (ImageView i : entidades) {
-                root.getChildren().remove(i);
-            }
+    }
+
+    public void removeCajas()
+    {
+        for(int i = 0; i<entidades.size();i++)
+        {
+            entidades.get(i).setVisible(false);
         }
     }
 

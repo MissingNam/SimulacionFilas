@@ -5,15 +5,13 @@ import javafx.application.Platform;
 import javafx.scene.layout.AnchorPane;
 import org.sunburn.simulacioncostco.GUI.GUIControl;
 
-import java.util.ArrayList;
-
 public class Simulacion{
 
     private ConjuntoCajas cajas;
     private FilaCentral filaCentral = new FilaCentral();
     private boolean simU = true;
-    private final long TICK_MS = 500;
-    private long simulationTime = 50000;
+    private final long TICK_MS = 1000; // mil milisegundos = 1 segundo por tick , 1 tick = 0.5 min
+    private long simulationTime = 60000; // 60 segundos = 30 min
     private long attendedClients = 0;
     private GUIControl GC;
 
@@ -78,11 +76,14 @@ public class Simulacion{
         simulationTime -= TICK_MS;
 
         Platform.runLater(() -> {GC.showAll();});
+
+        System.out.println("Tiempo Restante: "+simulationTime);
     }
 
     public void printResults()
     {
         System.out.println("Clientes Antendidos: "+attendedClients);
+        Platform.runLater(() -> {GC.showSimEnd(); });
     }
 
     public FilaCentral getFilaCentral()
@@ -99,6 +100,10 @@ public class Simulacion{
     {
         GC = GuiControl;
     }
+
+    public long getSimulationTime(){return simulationTime;}
+
+    public long getClientesAtendidos(){return attendedClients;}
 
 
 }

@@ -12,6 +12,10 @@ import java.io.IOException;
 
 public class FilaUStarter extends Application {
 
+    public FilaUStarter(int simulacionTime, int tickSpeed) {
+        super();
+    }
+
     @Override
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(Starter.class.getResource("SimUnique.fxml"));
@@ -21,10 +25,8 @@ public class FilaUStarter extends Application {
 
         Simulacion sim = new Simulacion(true, root);
 
-
-
-
         stage.setScene(scene);
+        stage.setFullScreen(true);
         stage.show();
     }
 }

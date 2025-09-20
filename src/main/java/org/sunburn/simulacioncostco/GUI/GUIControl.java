@@ -1,5 +1,7 @@
 package org.sunburn.simulacioncostco.GUI;
 
+import javafx.scene.control.Alert;
+import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
 import org.sunburn.simulacioncostco.Logica.Simulacion;
 
@@ -8,24 +10,52 @@ public class GUIControl {
     ControlCajasGUI ccGUI;
     FilaCentralGUI fcGUI;
     AnchorPane root;
+    Label tiempo;
+    Label clientes;
+    Simulacion simulacion;
 
     public GUIControl(AnchorPane root,  Simulacion sim)
     {
-        ccGUI = new ControlCajasGUI(sim.getConjuntoCajas(),-200,-100);
-        fcGUI =  new FilaCentralGUI(sim.getFilaCentral(), 100,50);
+        simulacion = sim;
         this.root = root;
+        ccGUI = new ControlCajasGUI(sim.getConjuntoCajas(),-200,-100, root);
+        fcGUI =  new FilaCentralGUI(sim.getFilaCentral(), 100,50);
+
+        tiempo = new Label("Tiempo Restante: "+(sim.getSimulationTime()/1000)+" Segundos");
+        clientes = new Label("Clientes Antendidos: "+sim.getClientesAtendidos());
+        clientes.setLayoutX(500);
+        clientes.setLayoutY(100);
+
+
+        root.getChildren().add(tiempo);
+        root.getChildren().add(clientes);
+
+
+
     }
 
     public void showAll()
     {
-        ccGUI.drawCajas(root);
+        ccGUI.drawCajas();
         fcGUI.drawEntities(root);
+        tiempo.setText("Tiempo Restante: "+(simulacion.getSimulationTime()/1000)+" Segundos");
+        clientes.setText("Clientes Antendidos: "+simulacion.getClientesAtendidos());
     }
 
     public void removeAll()
     {
-        ccGUI.removeCajas(root);
+        ccGUI.removeCajas();
         fcGUI.removeEntities(root);
+    }
+
+    public void showSimEnd()
+    {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Simulacion Terminada");
+        alert.setHeaderText(null);
+        alert.setContentText("La simulacion ha terminado; se han atendido "+
+                simulacion.getClientesAtendidos()+" clientes.");
+        alert.showAndWait();
     }
 
 

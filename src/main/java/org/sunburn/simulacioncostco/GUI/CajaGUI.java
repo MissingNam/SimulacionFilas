@@ -25,6 +25,11 @@ public class CajaGUI {
 
     public ImageView getCajaImage()
     {
+        if(caja.getSize() == 0)
+        {
+            caja.Close();
+        }
+
         if(caja.isOpen())
         {
             view.setImage(cajaAbrierta);
