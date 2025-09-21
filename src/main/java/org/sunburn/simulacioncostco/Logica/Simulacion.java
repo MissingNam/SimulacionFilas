@@ -10,13 +10,16 @@ public class Simulacion{
     private ConjuntoCajas cajas;
     private FilaCentral filaCentral = new FilaCentral();
     private boolean simU = true;
-    private final long TICK_MS = 1000; // mil milisegundos = 1 segundo por tick , 1 tick = 0.5 min
+    private long TICK_MS = 1000; // mil milisegundos = 1 segundo por tick , 1 tick = 0.5 min
     private long simulationTime = 60000; // 60 segundos = 30 min
     private long attendedClients = 0;
     private GUIControl GC;
 
-    public Simulacion(boolean SimType, AnchorPane root)
+    public Simulacion(boolean SimType, AnchorPane root, long simTime, long tickSpeed)
     {
+        TICK_MS = tickSpeed;
+        simulationTime = simTime;
+
         simU = SimType;
         cajas = new ConjuntoCajas(simU);
         GC = new GUIControl(root,this);

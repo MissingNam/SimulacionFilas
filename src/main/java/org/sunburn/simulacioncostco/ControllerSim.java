@@ -2,15 +2,25 @@ package org.sunburn.simulacioncostco;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 import java.io.IOException;
 
 public class ControllerSim {
 
+    @FXML
+    TextField simTime;
+    @FXML
+    TextField simSpeed;
+
     public void launchSimUnic()
     {
-        FilaUStarter fl =  new FilaUStarter(60000,1000);
+        long t = Long.parseLong(simTime.getText());
+        long tick = Long.parseLong(simSpeed.getText());
+
+
+        FilaUStarter fl =  new FilaUStarter(t,tick);
         try
         {
             fl.start(new Stage());

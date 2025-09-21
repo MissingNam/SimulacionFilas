@@ -12,6 +12,7 @@ public class FilaCentral extends Fila{
 
     public FilaCentral(){
         super();
+        rand.setSeed(System.currentTimeMillis());
     }
 
     public void createNewEntity()

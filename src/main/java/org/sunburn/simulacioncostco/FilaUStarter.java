@@ -12,8 +12,12 @@ import java.io.IOException;
 
 public class FilaUStarter extends Application {
 
-    public FilaUStarter(int simulacionTime, int tickSpeed) {
+    private long t;
+    private long tick;
+    public FilaUStarter(long simulacionTime, long tickSpeed) {
         super();
+        t = simulacionTime;
+        tick = tickSpeed;
     }
 
     @Override
@@ -23,7 +27,7 @@ public class FilaUStarter extends Application {
         Scene scene = new Scene(root);
         stage.setTitle("Simulator");
 
-        Simulacion sim = new Simulacion(true, root);
+        Simulacion sim = new Simulacion(true, root,t,tick);
 
         stage.setScene(scene);
         stage.setFullScreen(true);
