@@ -8,7 +8,7 @@ import org.sunburn.simulacioncostco.GUI.GUIControl;
 public class Simulacion{
 
     private ConjuntoCajas cajas;
-    private FilaCentral filaCentral = new FilaCentral();
+    private FilaCentral filaCentral;
     private boolean simU = true;
     private long TICK_MS = 1000; // mil milisegundos = 1 segundo por tick , 1 tick = 0.5 min
     private long simulationTime = 60000; // 60 segundos = 30 min
@@ -23,6 +23,7 @@ public class Simulacion{
         simU = SimType;
         cajas = new ConjuntoCajas(simU);
         GC = new GUIControl(root,this);
+        filaCentral = new FilaCentral(simU);
 
         // Crear el hilo de la simulación
         new Thread(() -> {
@@ -42,28 +43,26 @@ public class Simulacion{
 
         Platform.runLater(() -> {GC.removeAll();});
 
-        // intentar expulsar entidad de caja
+        // intentar expulsar entidad de las cajas
+
         for (int i = 0; i < 12; i++) {
             Caja caja = cajas.getCajas().get(i);
             if(caja.getSize() > 0) {
-                Entidad e = caja.getTopEntidad();
-
-                if (e != null) {
-                    e.timePassed();
-
                     if (caja.tryExpulsate()) {
                         attendedClients++;
                     }
-                }
             }
         }
 
-        // intentar generar nueva entidad
+
+        // intentar generar nueva entidad si no, le avaza un tick (0.5 min)
         if (filaCentral.getEspera() <= 0) {
             filaCentral.createNewEntity();
         } else {
             filaCentral.timePassed();
         }
+
+        Platform.runLater(() -> {GC.showAll();});
 
         // intentar que las entidades en fila entren a una caja
         if(filaCentral.Size() > 0) {
@@ -107,6 +106,8 @@ public class Simulacion{
     public long getSimulationTime(){return simulationTime;}
 
     public long getClientesAtendidos(){return attendedClients;}
+
+    public boolean getSimulationType(){return simU;}
 
 
 }

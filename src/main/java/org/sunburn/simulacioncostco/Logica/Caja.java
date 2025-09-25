@@ -7,25 +7,24 @@ public class Caja {
     private int size = 0; // entidades actuales
     private boolean open = false; // estado de la caja
     private boolean simU = true;
+    private int atendidos = 0;
 
-    public Caja(boolean simType)
-    {
+    public Caja(boolean simType) {
         simU = simType;
 
         entidades = new Fila();
-        if(!simU)
-        {
+        if (!simU) {
             max = 999999;
         }
     }
 
     // añadir una entidad si no estamos llenos
-    public boolean addEntidad(Entidad e)
-    {
-        if(!open){Open();}
+    public boolean addEntidad(Entidad e) {
+        if (!open) {
+            Open();
+        }
 
-        if(size < max)
-        {
+        if (size < max) {
             entidades.put(e);
             size++;
             return true;
@@ -34,59 +33,62 @@ public class Caja {
         }
     }
 
-    public boolean tryExpulsate()
-    {
+    public boolean tryExpulsate() {
         Entidad expul = entidades.peek();
-        if(expul != null) {
+        if (expul != null) {
             if (expul.getEspera() <= 0) {
                 entidades.step();
-                size = entidades.Size();
+                size--;
 
                 if (size <= 0) {
                     Close();
                 }
 
+                atendidos++;
                 return true;
             } else {
+                expul.timePassed();
                 return false;
             }
         }
         return false;
     }
 
-    public void Open()
-    {
+    public void Open() {
         open = true;
     }
 
-    public void Close()
-    {
+    public void Close() {
         open = false;
     }
 
-    public int getSize()
-    {
+    public int getSize() {
         return size;
     }
 
-    public boolean isFull()
-    {
+    public boolean isFull() {
         return size == max;
     }
 
-    public Entidad getTopEntidad()
-    {
-        if(!entidades.isEmpty()) {
+    public Entidad getTopEntidad() {
+        if (!entidades.isEmpty()) {
             return entidades.peek();
         } else {
             return null;
         }
     }
 
-    public boolean isOpen()
-    {
+    public boolean isOpen() {
         return open;
     }
 
+    public int getAtendidos() {
+        return atendidos;
+    }
+
+    public Fila getEntidades()
+    {
+        return entidades;
+    }
 
 }

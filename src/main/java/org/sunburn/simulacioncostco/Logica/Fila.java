@@ -21,6 +21,7 @@ public class Fila {
         if(inicio == null)
         {
             inicio = entidad;
+            fin = inicio;
         }
         entidad.setNext(fin);
         fin = entidad;
@@ -34,14 +35,15 @@ public class Fila {
     }
 
     // avanzar un paso, se remueve la entidad primera y se determina la segunda como
-    // primera, si la primera y ultima son iguales, se pone null en todito.
+    // primera, si la primera y ultima son iguales, se pone null.
     public Entidad step()
     {
         Entidad e = inicio;
         Entidad f = fin;
         size--;
         if(e == f) {
-            f = null;
+            fin = null;
+            inicio = null;
             return e;
         }
 
@@ -52,7 +54,7 @@ public class Fila {
 
         f.setNext(null);
         inicio = f;
-        return e;
+        return inicio;
     }
 
     public int Size()

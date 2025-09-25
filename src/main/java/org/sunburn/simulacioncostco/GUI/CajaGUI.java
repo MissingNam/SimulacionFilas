@@ -1,16 +1,18 @@
 package org.sunburn.simulacioncostco.GUI;
 
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import org.sunburn.simulacioncostco.Logica.Caja;
 
 public class CajaGUI {
 
-    Image cajaCerrada = new Image(getClass().getResource("/CajaCerrada.png").toExternalForm());
-    Image cajaAbrierta = new Image(getClass().getResource("/CajaAbierta.png").toExternalForm());
+    private Image cajaCerrada = new Image(getClass().getResource("/CajaCerrada.png").toExternalForm());
+    private Image cajaAbrierta = new Image(getClass().getResource("/CajaAbierta.png").toExternalForm());
 
-    ImageView view = new ImageView(cajaCerrada);
-    Caja caja;
+    private ImageView view = new ImageView(cajaCerrada);
+    private Label l = new Label("Atendidos: 0");
+    private Caja caja;
 
 
     public CajaGUI(int x, int y, Caja caja)
@@ -19,6 +21,8 @@ public class CajaGUI {
         view.setScaleY(0.1);
         view.setX(x);
         view.setY(y);
+        l.setLayoutX(x);
+        l.setLayoutY(y);
         this.caja = caja;
     }
 
@@ -37,6 +41,17 @@ public class CajaGUI {
             view.setImage(cajaCerrada);
         }
         return view;
+    }
+
+    public Caja getCaja()
+    {
+        return caja;
+    }
+
+    public Label getMyLabel()
+    {
+        l.setText("Atendidos " +caja.getAtendidos());
+        return l;
     }
 
 }

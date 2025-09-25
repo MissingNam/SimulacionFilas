@@ -18,8 +18,10 @@ public class GUIControl {
     {
         simulacion = sim;
         this.root = root;
-        ccGUI = new ControlCajasGUI(sim.getConjuntoCajas(),-200,-100, root);
-        fcGUI =  new FilaCentralGUI(sim.getFilaCentral(), 100,50);
+
+        ccGUI = new ControlCajasGUI(sim.getConjuntoCajas(), -200, -100, root);
+
+        fcGUI =  new FilaCentralGUI(sim.getFilaCentral(), 0,0);
 
         tiempo = new Label("Tiempo Restante: "+(sim.getSimulationTime()/1000)+" Segundos");
         clientes = new Label("Clientes Antendidos: "+sim.getClientesAtendidos());

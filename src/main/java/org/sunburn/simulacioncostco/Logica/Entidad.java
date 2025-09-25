@@ -7,10 +7,13 @@ public class Entidad {
     private Entidad next = null;
     private int espera = 0;
     private boolean filaU = true;
+    private int ClientNumber = 0;
 
-    public Entidad(int espera)
+    public Entidad(int espera, boolean simType, int clientNumber)
     {
         this.espera = espera;
+        this.filaU = simType;
+        this.ClientNumber = clientNumber;
     }
 
 
@@ -45,17 +48,14 @@ public class Entidad {
 
         } else {
 
-            Caja smallest = cajas.get(0);
+            Caja smallest = cajas.getFirst();
             for(Caja caja : cajas)
             {
                 if(caja.getSize() < smallest.getSize()) {
                     smallest = caja;
                 }
             }
-            if(smallest.addEntidad(this))
-            {
-                return true;
-            }
+            return smallest.addEntidad(this);
 
         }
         return false;
@@ -64,6 +64,11 @@ public class Entidad {
     public void timePassed()
     {
         espera-=1;
+    }
+
+    public int getClientNumber()
+    {
+        return ClientNumber;
     }
 
 

@@ -32,7 +32,17 @@ public class ControllerSim {
 
     public void launchSimMult()
     {
+        long t = Long.parseLong(simTime.getText());
+        long tick = Long.parseLong(simSpeed.getText());
 
+
+        FilaMStarter fl =  new FilaMStarter(t,tick);
+        try
+        {
+            fl.start(new Stage());
+        }  catch(IOException e){
+            e.printStackTrace();
+        }
 
     }
 }
