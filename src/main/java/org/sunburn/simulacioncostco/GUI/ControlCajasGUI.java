@@ -6,6 +6,7 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.text.Font;
 import org.sunburn.simulacioncostco.Logica.Caja;
 import org.sunburn.simulacioncostco.Logica.ConjuntoCajas;
 import org.sunburn.simulacioncostco.Logica.Entidad;
@@ -15,7 +16,7 @@ public class ControlCajasGUI {
 
     ArrayList<CajaGUI> cajas = new ArrayList<>();
     ConjuntoCajas conjunto;
-    ArrayList<ImageView> entidades = new ArrayList<>();
+    ArrayList<Label> entidades = new ArrayList<>();
     ArrayList<Label> labels = new ArrayList<>();
     int x;
     int y;
@@ -44,17 +45,21 @@ public class ControlCajasGUI {
 
             for(int j = 0; j<4; j++) {
                 ImageView e = new ImageView(new Image(getClass().getResource("/Entidad.png").toExternalForm()));
-                e.setX(x+(i*120));
-                e.setY(y+(j*32)+240);
-                e.setScaleX(0.1);
-                e.setScaleY(0.1);
-                e.setVisible(false);
+
+
+                Label f = new Label("",e);
+                f.setLayoutX((x-25)+(i*120));
+                f.setLayoutY(y+(j*32)+240);
+                f.setScaleX(0.1);
+                f.setScaleY(0.1);
+                f.setFont(new Font(100));
+                f.setVisible(false);
 
 
 
-                entidades.add(e);
+                entidades.add(f);
 
-                root.getChildren().add(e);
+                root.getChildren().add(f);
 
             }
         }
@@ -75,9 +80,13 @@ public class ControlCajasGUI {
 
             for (int i = 0; i < 4; i++) {
                 int index = baseIndex + i;
-
-
                 if (i < cantidad) {
+                    // ponerle el texto actual
+                    Entidad[] e = c.getCaja().getEntidades().asArray();
+                    if(e[i] != null) {
+                        entidades.get(index).setText("" + e[i].getClientNumber());
+                    }
+
                     entidades.get(index).setVisible(true);   // Mostrar entidad activa
                 } else {
                     entidades.get(index).setVisible(false);  // Ocultar si no hay entidad

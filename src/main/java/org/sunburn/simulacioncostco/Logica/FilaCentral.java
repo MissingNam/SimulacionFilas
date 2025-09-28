@@ -22,6 +22,7 @@ public class FilaCentral extends Fila{
     {
         Entidad e = new Entidad(rand.nextInt(5)+6,simType,clientsGenerated); //
         put(e);
+
         clientsGenerated++;
         espera = rand.nextInt(2)+1; //
     }
@@ -34,6 +35,11 @@ public class FilaCentral extends Fila{
     public int getEspera()
     {
         return espera;
+    }
+
+    public int getSize()
+    {
+        return super.Size();
     }
 
 

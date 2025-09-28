@@ -11,11 +11,11 @@ public class Simulacion{
     private FilaCentral filaCentral;
     private boolean simU = true;
     private long TICK_MS = 1000; // mil milisegundos = 1 segundo por tick , 1 tick = 0.5 min
-    private long simulationTime = 60000; // 60 segundos = 30 min
+    private double simulationTime = 60000; // 60 segundos = 30 min
     private long attendedClients = 0;
     private GUIControl GC;
 
-    public Simulacion(boolean SimType, AnchorPane root, long simTime, long tickSpeed)
+    public Simulacion(boolean SimType, AnchorPane root, double simTime, long tickSpeed)
     {
         TICK_MS = tickSpeed;
         simulationTime = simTime;
@@ -103,7 +103,7 @@ public class Simulacion{
         GC = GuiControl;
     }
 
-    public long getSimulationTime(){return simulationTime;}
+    public double getSimulationTime(){return simulationTime;}
 
     public long getClientesAtendidos(){return attendedClients;}
 

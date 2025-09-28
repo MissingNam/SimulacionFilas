@@ -12,9 +12,9 @@ import java.io.IOException;
 
 public class FilaUStarter extends Application {
 
-    private long t;
+    private double t;
     private long tick;
-    public FilaUStarter(long simulacionTime, long tickSpeed) {
+    public FilaUStarter(double simulacionTime, long tickSpeed) {
         super();
         t = simulacionTime;
         tick = tickSpeed;

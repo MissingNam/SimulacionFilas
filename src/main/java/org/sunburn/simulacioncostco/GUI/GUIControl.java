@@ -21,7 +21,7 @@ public class GUIControl {
 
         ccGUI = new ControlCajasGUI(sim.getConjuntoCajas(), -200, -100, root);
 
-        fcGUI =  new FilaCentralGUI(sim.getFilaCentral(), 0,0);
+        fcGUI =  new FilaCentralGUI(sim.getFilaCentral(), 600,500);
 
         tiempo = new Label("Tiempo Restante: "+(sim.getSimulationTime()/1000)+" Segundos");
         clientes = new Label("Clientes Antendidos: "+sim.getClientesAtendidos());

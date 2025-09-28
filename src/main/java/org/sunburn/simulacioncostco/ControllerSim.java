@@ -16,8 +16,13 @@ public class ControllerSim {
 
     public void launchSimUnic()
     {
-        long t = Long.parseLong(simTime.getText());
+        double t = Long.parseLong(simTime.getText());
         long tick = Long.parseLong(simSpeed.getText());
+
+
+        t = (t*60)/0.5; // transformarlo a milisegundos
+
+        t *= tick;
 
 
         FilaUStarter fl =  new FilaUStarter(t,tick);

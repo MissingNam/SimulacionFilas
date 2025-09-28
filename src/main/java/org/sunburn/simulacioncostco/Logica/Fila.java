@@ -18,15 +18,17 @@ public class Fila {
 
     public void put(Entidad entidad)
     {
-        if(inicio == null)
-        {
-            inicio = entidad;
-            fin = inicio;
-        }
-        entidad.setNext(fin);
-        fin = entidad;
-        size++;
+        entidad.setNext(null); // el nuevo elemento será el último, así que su next es null
 
+        if (inicio == null) {
+            inicio = entidad;
+            fin = entidad;
+        } else {
+            fin.setNext(entidad); // el que era el último ahora apunta al nuevo
+            fin = entidad;
+        }
+
+        size++;
     }
 
     public Entidad peek()
@@ -36,26 +38,23 @@ public class Fila {
 
     // avanzar un paso, se remueve la entidad primera y se determina la segunda como
     // primera, si la primera y ultima son iguales, se pone null.
-    public Entidad step()
-    {
+    public Entidad step() {
+        if (inicio == null) {
+            return null; // o lanza una excepción si prefieres
+        }
+
         Entidad e = inicio;
-        Entidad f = fin;
-        size--;
-        if(e == f) {
+        inicio = inicio.getNext();
+
+        if (inicio == null) {
+            // Si hemos removido el último elemento
             fin = null;
-            inicio = null;
-            return e;
         }
 
-        while(f.getNext() != e)
-        {
-            f = f.getNext();
-        }
-
-        f.setNext(null);
-        inicio = f;
-        return inicio;
+        size--;
+        return e;
     }
+
 
     public int Size()
     {
@@ -66,6 +65,27 @@ public class Fila {
     {
         return size == 0;
     }
+
+    public Entidad[] asArray()
+    {
+        Entidad[] array = new Entidad[size];
+        int index = 0;
+
+        // vaciar la fila y guardar en array
+        while(size > 0) {
+            Entidad a = this.step();
+            array[index] = a;
+            index ++;
+        }
+
+        for(int i = 0; i < array.length; i++)
+        {
+            this.put(array[i]);
+        }
+
+        return array;
+    }
+
 
 
 

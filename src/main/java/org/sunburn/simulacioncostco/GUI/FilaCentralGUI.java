@@ -3,6 +3,7 @@ package org.sunburn.simulacioncostco.GUI;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.shape.Rectangle;
 import org.sunburn.simulacioncostco.Logica.Entidad;
 import org.sunburn.simulacioncostco.Logica.FilaCentral;
 
@@ -25,7 +26,7 @@ public class FilaCentralGUI {
     public void drawEntities(AnchorPane root) {
         for (int i = 0; i < entidades.size(); i++) {
             ImageView ente = new ImageView(entidad);
-            ente.setX(x);
+            ente.setX(x+100);
             ente.setY(y+(i*32));
             ente.setScaleX(0.1);
             ente.setScaleY(0.1);
