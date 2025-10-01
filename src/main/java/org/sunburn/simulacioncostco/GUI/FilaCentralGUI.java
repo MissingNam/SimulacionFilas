@@ -11,6 +11,7 @@ import java.util.ArrayList;
 
 public class FilaCentralGUI {
 
+    // mostrar cuantas entidades hay en la fila central, nunca ha servido de nada, lol
     private ArrayList<ImageView> entidades = new ArrayList<ImageView>();
     private Image entidad = new Image(getClass().getResource("/Entidad.png").toExternalForm());
     private FilaCentral yo;

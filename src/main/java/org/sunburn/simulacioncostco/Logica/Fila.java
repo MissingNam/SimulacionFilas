@@ -40,14 +40,14 @@ public class Fila {
     // primera, si la primera y ultima son iguales, se pone null.
     public Entidad step() {
         if (inicio == null) {
-            return null; // o lanza una excepción si prefieres
+            return null; // para saber porque crashea si sucede
         }
 
         Entidad e = inicio;
         inicio = inicio.getNext();
 
         if (inicio == null) {
-            // Si hemos removido el último elemento
+            // si no queda nada no hay nada
             fin = null;
         }
 
@@ -66,6 +66,7 @@ public class Fila {
         return size == 0;
     }
 
+    // perdonenme porfa plis, no pude hacerlo sin que se vaciara solo
     public Entidad[] asArray()
     {
         Entidad[] array = new Entidad[size];

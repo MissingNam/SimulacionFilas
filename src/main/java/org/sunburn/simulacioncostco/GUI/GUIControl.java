@@ -14,6 +14,7 @@ public class GUIControl {
     Label clientes;
     Simulacion simulacion;
 
+    // en resumen, esta se encarga de actualizar los GUIs, o almenso desirles que se actualizen
     public GUIControl(AnchorPane root,  Simulacion sim)
     {
         simulacion = sim;
@@ -31,11 +32,9 @@ public class GUIControl {
 
         root.getChildren().add(tiempo);
         root.getChildren().add(clientes);
-
-
-
     }
 
+    // actualizar lo mas reciente
     public void showAll()
     {
         ccGUI.drawCajas();
@@ -44,12 +43,18 @@ public class GUIControl {
         clientes.setText("Clientes Antendidos: "+simulacion.getClientesAtendidos());
     }
 
+    // solo utilizado para la simulacion multiple, ya que las 12
+    // cajas siempre existen en la unica, meintras que en la
+    //  multiple estan en un constante estado de detruccion
+    // y creacion.
     public void removeAll()
     {
         ccGUI.removeCajas();
         fcGUI.removeEntities(root);
     }
 
+    //Mostrar una ventana diciendo cuantos clientes fueron
+    // atendidos durante el tiempo de simulacion.
     public void showSimEnd()
     {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);

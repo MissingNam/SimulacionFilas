@@ -14,6 +14,9 @@ public class ControllerSim {
     @FXML
     TextField simSpeed;
 
+    // esta clase lanza las simulacion segun lo especificado en la pantalla de inicio
+
+
     public void launchSimUnic()
     {
         double t = Long.parseLong(simTime.getText());
@@ -33,7 +36,6 @@ public class ControllerSim {
             e.printStackTrace();
         }
     }
-
 
     public void launchSimMult()
     {

@@ -6,7 +6,7 @@ public class ConjuntoCajas {
 
     ArrayList<Caja> cajas = new ArrayList<>();
     private boolean simU = true;
-    // crear todas las cajas
+    // crear todas las cajas las 12 y las conserva
     public ConjuntoCajas(boolean SimType)
     {
         simU = SimType;
@@ -15,6 +15,10 @@ public class ConjuntoCajas {
             cajas.add(new Caja(simU));
         }
     }
+
+    // el unico motivo por el que esta clase existe es no tener
+    // que crear varios arrayList de cajas, o tener muchas
+    // referencias en los metodos.
 
     public ArrayList<Caja> getCajas()
     {

@@ -15,6 +15,7 @@ public class Simulacion{
     private long attendedClients = 0;
     private GUIControl GC;
 
+    // llama a un thread para simular el tiempo
     public Simulacion(boolean SimType, AnchorPane root, double simTime, long tickSpeed)
     {
         TICK_MS = tickSpeed;
@@ -39,6 +40,9 @@ public class Simulacion{
         }).start();
     }
 
+    // esto es lo que pasa cada tick, hay notas por aqui y por alla
+    // pero en resumen la linea es la siguiente
+    // expulsar de cajas -> generar nuevas entidades -> mover a caja la entidad -> actualizar GUI
     private void tick() {
 
         Platform.runLater(() -> {GC.removeAll();});
@@ -82,16 +86,16 @@ public class Simulacion{
         System.out.println("Tiempo Restante: "+simulationTime);
     }
 
+    // utilizado para debug, no tomar en cuenta
     public void printResults()
     {
         System.out.println("Clientes Antendidos: "+attendedClients);
         Platform.runLater(() -> {GC.showSimEnd(); });
     }
 
-    public FilaCentral getFilaCentral()
-    {
-        return filaCentral;
-    }
+    // Los sistemas GUI son creados con referencias a estas cosas
+    // asi puden estar al tanto de lo que pasa.
+    public FilaCentral getFilaCentral(){return filaCentral;}
 
     public ConjuntoCajas getConjuntoCajas()
     {

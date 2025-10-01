@@ -11,6 +11,7 @@ import java.io.IOException;
 
 public class FilaMStarter extends Application {
 
+
     private long t;
     private long tick;
     public FilaMStarter(long simulacionTime, long tickSpeed) {

@@ -21,6 +21,8 @@ public class ControlCajasGUI {
     int x;
     int y;
 
+
+    // dibujar las 12 cajas y sus entidades corresponientes
     public ControlCajasGUI(ConjuntoCajas controlCajas, int x, int y, AnchorPane root) {
         conjunto = controlCajas;
         this.x = x;
@@ -42,7 +44,7 @@ public class ControlCajasGUI {
 
             root.getChildren().add(lab);
 
-
+            // las entidades siempre existen
             for(int j = 0; j<4; j++) {
                 ImageView e = new ImageView(new Image(getClass().getResource("/Entidad.png").toExternalForm()));
 
@@ -66,6 +68,8 @@ public class ControlCajasGUI {
 
     }
 
+    // dibuja las 12 cajas y actualiza su sprite si estan
+    // abiertas o cerradas
     public void drawCajas()
     {
         for (int j = 0; j < cajas.size(); j++) {
@@ -96,6 +100,7 @@ public class ControlCajasGUI {
 
     }
 
+    // hace invisible las entidades.
     public void removeCajas()
     {
         for(int i = 0; i<entidades.size();i++)

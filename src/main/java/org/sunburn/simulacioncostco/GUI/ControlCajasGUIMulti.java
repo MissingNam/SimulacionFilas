@@ -18,7 +18,7 @@ public class ControlCajasGUIMulti extends ControlCajasGUI{
     int x;
     int y;
 
-
+    // se ne olvido impelementarlo, ya que Control Cajas GUI normal sirvio para lo mismo
     public ControlCajasGUIMulti(ConjuntoCajas controlCajas, int x, int y, AnchorPane root) {
         super(controlCajas,x,y,root);
         conjunto = controlCajas;
